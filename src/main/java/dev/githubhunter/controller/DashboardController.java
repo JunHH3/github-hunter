@@ -1,7 +1,7 @@
 package dev.githubhunter.controller;
 
-import dev.githubhunter.dto.Level;
-import dev.githubhunter.dto.TodayStats;
+import dev.githubhunter.dto.growth.Level;
+import dev.githubhunter.dto.stats.TodayStats;
 import dev.githubhunter.service.GitService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;

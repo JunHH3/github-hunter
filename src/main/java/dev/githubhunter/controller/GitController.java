@@ -1,8 +1,8 @@
 package dev.githubhunter.controller;
 
-import dev.githubhunter.dto.CommitDetail;
-import dev.githubhunter.dto.Commit;
-import dev.githubhunter.dto.DayStat;
+import dev.githubhunter.dto.github.CommitDetail;
+import dev.githubhunter.dto.github.Commit;
+import dev.githubhunter.dto.stats.DayStat;
 import dev.githubhunter.service.GitService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;

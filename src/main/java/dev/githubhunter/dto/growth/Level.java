@@ -1,4 +1,4 @@
-package dev.githubhunter.dto;
+package dev.githubhunter.dto.growth;
 
 public class Level {
 
