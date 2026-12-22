@@ -124,22 +124,32 @@ public class GitService {
     // 10. 오늘 작성한 커밋의 경험치 합산
     public int getTodayExp() {
 
+        //10-1. 커밋 목록 조회
         Commit[] commits = getCommits();
+
+        //10-2. 경험치 누적 변수 초기화
         int totalExp = 0;
 
+        //10-3. 커밋을 하나씩 순회
         for (Commit commit : commits) {
 
-            // 10-1. 커밋 작성 날짜 조회
+            //10-4. 현재의 커밋의 작성 날짜 조회
             String date = commit.getCommit().getAuthor().getDate();
 
-            // 10-2. 오늘 작성한 커밋만 계산
+            //10-5. 오늘 작성한 커밋인지 확인
             if (isToday(date)) {
+
+                //10-6. 현재 커밋의 SHA추출
                 String sha = commit.getSha();
+
+                //10-7. 현재 커밋의 경험치 계산
                 int exp = getCommitExp(sha);
+
+                //10-8. 오늘의 경험치에 누적
                 totalExp += exp;
             }
         }
-
+        //10-9. 오늘의 최종 경험치 반환
         return totalExp;
     }
 
