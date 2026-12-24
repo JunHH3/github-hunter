@@ -156,72 +156,90 @@ public class GitService {
     // 11. 오늘 작성한 커밋 개수 계산
     public int getTodayCount() {
 
+        //11-1 커밋 목록 조회
         Commit[] commits = getCommits();
+
+        //11-2 커밋 개수 초기화
         int count = 0;
 
+        //11-3 커밋들 하나씩 순회
         for (Commit commit : commits) {
 
+            //11-4 커밋 작성 날짜 조회
             String date = commit.getCommit().getAuthor().getDate();
 
-            // 11-1. 오늘 작성한 커밋이면 개수 증가
+            //11-5 오늘 작성한 커밋인지 확인
             if (isToday(date)) {
+
+                //11-6 커밋 개수 증가
                 count++;
             }
         }
-
+        //11-7 오늘 작성한 커밋 개수 반환
         return count;
     }
 
     // 12. 오늘의 커밋 통계를 하나의 DTO로 구성
     public TodayStats getTodayStats() {
 
+        //12-1 통계 DTO 객체 생성
         TodayStats summary = new TodayStats();
+
+        //12-2 커밋 목록 조회
         Commit[] commits = getCommits();
 
+        //12-3 통계 누적 변수 초기화
         int commitCount = 0;
         int additions = 0;
         int deletions = 0;
         int exp = 0;
 
+        //12-4 커밋을 하나씩 순회
         for (Commit commit : commits) {
 
+            //12-5 커밋 작성 날짜 조회
             String date = commit.getCommit().getAuthor().getDate();
 
+            //12-6 오늘 작성한 커밋인지 확인
             if (isToday(date)) {
 
-                // 12-1. 오늘의 커밋 개수 증가
+                //12-7 커밋 개수 증가
                 commitCount++;
 
-                // 12-2. 현재 커밋의 상세 정보 및 통계 조회
+                //12-8 커밋 상세 정보 및 통계 조회
                 String sha = commit.getSha();
                 CommitDetail detail = getCommitDetail(sha);
                 CommitStats stats = detail.getStats();
 
-                // 12-3. 추가 및 삭제한 코드 줄 수 누적
+                //12-9 추가 및 삭제한 코드 줄 수 누적
                 additions += stats.getAdditions();
                 deletions += stats.getDeletions();
 
-                // 12-4. 경험치 누적
+                //12-10 경험치 누적
                 exp += getExp(stats.getAdditions());
             }
         }
-
-        // 12-5. 계산 결과를 TodayStats DTO에 저장
+        //12-11 계산 결과를 DTO에 저장
         summary.setCommitCount(commitCount);
         summary.setAdditions(additions);
         summary.setDeletions(deletions);
         summary.setExp(exp);
 
+        //12-12 최종 통계 반환
         return summary;
     }
 
     // 13. 전체 경험치를 이용해 레벨 계산
     public int getLevel(int totalExp) {
+
+        //13-1 전체 겸험치를 100으로 나누어 레벨 반환
         return totalExp / 100;
     }
 
     // 14. 현재 레벨에서 보유한 경험치 계산
     public int getCurrentExp(int totalExp) {
+
+        //14-1 전체 경험치를 100으로 나눈 나머지 반환
         return totalExp % 100;
     }
 
