@@ -37,4 +37,4 @@ out/
 .vscode/
 
 .idea/
-.idea-old/
+.idea-old//src/main/java/dev/githubhunter/service/GitService2.java
