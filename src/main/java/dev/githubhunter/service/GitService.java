@@ -245,7 +245,11 @@ public class GitService {
 
     // 15. 현재 레벨의 진행 수치 계산
     public int getProgress(int totalExp) {
+
+        //15-1 현제 레벨의 경험치 조회
         int currentExp = getCurrentExp(totalExp);
+
+        //15-2 현재 레벨의 진행 수치 반환
         return currentExp;
     }
 
@@ -255,9 +259,10 @@ public class GitService {
         // 16-1. 전체 경험치 계산
         int totalExp = getTotalExp();
 
+        //16-2 Level DTO 객체 생성
         Level levelDto = new Level();
 
-        // 16-2. 레벨 관련 데이터 설정
+        // 16-2. 레벨 관련 데이터 설정(전체경험치, 현재레벨, 현재경험치, 진행수치)
         levelDto.setTotalExp(totalExp);
         levelDto.setLevel(getLevel(totalExp));
         levelDto.setCurrentExp(getCurrentExp(totalExp));
